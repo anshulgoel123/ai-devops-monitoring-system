@@ -79,7 +79,7 @@ def home():
     logger.info("Homepage accessed")
 
     return {
-        "message": "AI DevOps Monitoring System is running!"
+        "message": "AI DevOps Monitoring System is running successfully with Docker and GitHub!"
     }
 
 
