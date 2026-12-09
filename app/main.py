@@ -88,9 +88,10 @@ def health_check():
 
     return {
         "status": "Healthy",
-        "application": "DevOps Monitoring API"
+        "application": APP_NAME,
+        "version": APP_VERSION,
+        "success": True
     }
-
 
 @app.get("/system")
 def system_metrics():
