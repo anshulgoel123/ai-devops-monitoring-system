@@ -13,7 +13,7 @@ def test_home():
     assert response.status_code == 200
 
     assert response.json() == {
-        "message": "AI DevOps Monitoring System is running!"
+        "message": "AI DevOps Monitoring System is running successfully with Docker and GitHub!"
     }
 
 
