@@ -48,7 +48,7 @@ def analyze_incident(incident):
     Do not invent system logs or other evidence.
     """
 
-        # Retry once if Gemini temporarily returns a 503 error
+    # Retry once if Gemini temporarily returns a 503 error
     for attempt in range(2):
         try:
             response = client.models.generate_content(
@@ -71,15 +71,38 @@ def analyze_incident(incident):
 
     analysis = json.loads(response.text)
 
-    required_fields = [
+    required_fields = {
         "root_cause",
+        "possible_causes",
+        "recommended_actions",
+        "preventive_actions"
+    }
+
+    if not isinstance(analysis, dict):
+        raise ValueError("Gemini response must be a JSON object.")
+
+    if set(analysis.keys()) != required_fields:
+        raise ValueError(
+            "Gemini response must contain exactly these four fields."
+        )
+
+    if not isinstance(analysis["root_cause"], str) or not analysis["root_cause"].strip():
+        raise ValueError("root_cause must be a non-empty string.")
+
+    list_fields = [
         "possible_causes",
         "recommended_actions",
         "preventive_actions"
     ]
 
-    for field in required_fields:
-        if field not in analysis:
-            raise ValueError(f"Gemini response is missing: {field}")
+    for field in list_fields:
+        if not isinstance(analysis[field], list):
+            raise ValueError(f"{field} must be a list.")
+
+        if not all(
+            isinstance(item, str) and item.strip()
+            for item in analysis[field]
+        ):
+            raise ValueError(f"Every item in {field} must be a non-empty string.")
 
     return analysis
