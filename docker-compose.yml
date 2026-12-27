@@ -3,6 +3,12 @@ services:
   monitoring-api:
     build: .
     container_name: devops-monitoring-api
+    read_only: true
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp
 
     ports:
       - "8000:8000"
